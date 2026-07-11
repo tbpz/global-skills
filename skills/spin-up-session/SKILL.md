@@ -26,7 +26,7 @@ run it, and report back what to look for.
      Partial names are fine — the script resolves them against the workspace.
    - Named **no** project → pass nothing; the script defaults to the **current session's project**
      (its working directory).
-   - Gave an explicit full path (e.g. something outside `C:\Users\ASUS\tuvm_workspace`) → `-Dir "<path>"`.
+   - Gave an explicit full path (e.g. something outside `tuvm_workspace`) → `-Dir "<path>"`.
    - Optionally, a custom session title → `-Name "<title>"` (otherwise it's auto-named
      `<project> <date time>`).
 
@@ -36,7 +36,7 @@ run it, and report back what to look for.
 2. **Run the launcher** with the PowerShell tool:
 
    ```
-   powershell -File C:\Users\ASUS\.claude\skills\spin-up-session\launch.ps1 [-Project "<name>"] [-Dir "<path>"] [-Name "<title>"]
+   powershell -File "$HOME\.claude\skills\spin-up-session\launch.ps1" [-Project "<name>"] [-Dir "<path>"] [-Name "<title>"]
    ```
 
    On success it prints a line like `LAUNCHED: <name>  (<resolved path>)`.

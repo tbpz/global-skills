@@ -16,10 +16,23 @@ param(
   [string]$Project,
   [string]$Dir,
   [string]$Name,
-  [string]$WorkspaceRoot = 'C:\Users\ASUS\tuvm_workspace'
+  [string]$WorkspaceRoot
 )
 
 $ErrorActionPreference = 'Stop'
+
+# --- Resolve the workspace root (portable across devices) ---------------------------------------
+# tuvm_workspace lives directly under the home dir on some machines and under Desktop on others,
+# so probe common locations and use the first that exists instead of a single hardcoded path.
+if (-not $WorkspaceRoot) {
+  $candidates = @(
+    (Join-Path $HOME 'tuvm_workspace'),
+    (Join-Path $HOME 'Desktop\tuvm_workspace'),
+    (Join-Path $HOME 'Documents\tuvm_workspace')
+  )
+  $WorkspaceRoot = $candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Container } | Select-Object -First 1
+  if (-not $WorkspaceRoot) { $WorkspaceRoot = $candidates[0] }
+}
 
 # --- Resolve the target directory ---------------------------------------------------------------
 if ($Dir) {
